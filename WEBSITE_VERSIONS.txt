@@ -18,3 +18,8 @@
 - dodanie grainu
 - dodanie zaznaczania tekstu na biało
 - dodanie winiety na tło
+
+1.4
+- dodanie sekcji z rolkami
+- dodanie animacji kropki podążającej za kursorem podczas najechania na obiekt
+- dodanie obrotu zdjęcia profilowego
