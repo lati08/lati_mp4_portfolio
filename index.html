@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>lati.mp4 portfolio v.1.3</title>
+    <title>lati.mp4 portfolio v.1.4</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -33,13 +33,15 @@
         <section class="featured-video">
             <h2>best of 2026</h2>
             <div class="video-wrapper">
-                <iframe src="https://www.youtube.com/embed/INpeyEUFAy4?si=BYdBFYPvk9I9-Rqr" 
+                <iframe src="https://www.youtube.com/embed/x201nb4wFx8?si=jXurLkHWTb1XwWWx" 
                         title="Wyróżniony film" 
                         frameborder="0" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                         allowfullscreen
                         referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
+            
+            <!-- POZIOME_FILMY -->
             <div class="playlist-grid">
                 <div class="playlist-item">
                     <div class="video-wrapper">
@@ -61,22 +63,36 @@
                                 referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>
                 </div>
+            </div>
 
-                <div class="playlist-item">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/yRkfO8r2FOI?si=4K_aMkRBeK756FqU" 
-                                title="VIDEO 3" 
+            <!-- PIONOWE_FILMY -->
+            <div class="reels-section-title">
+            </div>
+            <div class="reels-grid">
+                <div class="reel-item">
+                    <div class="reel-wrapper">
+                        <iframe src="https://www.youtube.com/embed/XYmyoYfIzkI" 
+                                title="REEL 1" 
                                 frameborder="0" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                 allowfullscreen
                                 referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>
                 </div>
-
-                <div class="playlist-item">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/e__KzdOcKfE?si=9UG6XA3ml13Bqe0B" 
-                                title="VIDEO 4" 
+                <div class="reel-item">
+                    <div class="reel-wrapper">
+                        <iframe src="https://www.youtube.com/embed/d_BIBpzGviQ" 
+                                title="REEL 2" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-wrapper">
+                        <iframe src="https://www.youtube.com/embed/hheFLSpR7lQ" 
+                                title="REEL 3" 
                                 frameborder="0" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                 allowfullscreen
@@ -85,6 +101,7 @@
                 </div>
             </div>
         </section>
+
         <section class="more">
             <h2>all videos</h2>
             <div class="all-videos">
@@ -172,7 +189,6 @@
         });
 
         function animateCursor() {
-            // Liczba '0.15' określa płynność / opóźnienie (im mniejsza, tym większe opóźnienie)
             let distX = mouseX - cursorX;
             let distY = mouseY - cursorY;
 
@@ -186,6 +202,47 @@
         }
 
         animateCursor();
+
+        // EFEKT HOVER DLA KURSORA
+        const clickableElements = document.querySelectorAll('a, button, .playlist-item, .reel-item, .close-btn, #prices-btn');
+
+        clickableElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('hovered');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hovered');
+            });
+        });
+
+        // OBRÓT ZDJĘCIA W STRONĘ KURSORA (PIVOT NA ZDJĘCIU)
+        const pfp = document.querySelector('.about-pfp');
+
+        if (pfp) {
+            window.addEventListener('mousemove', (e) => {
+                const rect = pfp.getBoundingClientRect();
+                
+                // Wyznaczamy dokładny środek zdjęcia na ekranie
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                // Odległość kursora od środka zdjęcia
+                const mouseX = e.clientX - centerX;
+                const mouseY = e.clientY - centerY;
+                
+                // Kąty obrotu (zmień dzielnik '20', jeśli chcesz uzyskać mocniejszy lub słabszy efekt)
+                const rotateX = (-mouseY / 45).toFixed(2);
+                const rotateY = (mouseX / 45).toFixed(2);
+                
+                // Zastosowanie transformacji 3D obracającej się wokół własnego środka
+                pfp.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            // Reset, gdy kursor opuści okno przeglądarki
+            document.addEventListener('mouseleave', () => {
+                pfp.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        }
     </script>
 </body>
 </html>
