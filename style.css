@@ -1,0 +1,516 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background: 
+        radial-gradient(circle, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.85) 100%), 
+        url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* --- GRAIN --- */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+
+    pointer-events: none;
+    z-index: 1000000;
+    opacity: 0.25;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='4.0' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+
+    animation: grain 0.2s steps(2) infinite;
+}
+
+/* Styl niestandardowej białej kropki kursora */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 3000000;
+    /* KLUCZOWY ELEMENT DLA PŁYNNOŚCI: */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; 
+}
+
+/* Styl powiększonego efektu świetlnego po najechaniu */
+.custom-cursor.hovered {
+    transform: translate(-50%, -50%) scale(0.8); /* Zmniejsza kropkę do 60% jej rozmiaru */
+    background-color: #ffffff;
+}
+
+@keyframes grain {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5%, -5%); }
+    50% { transform: translate(5%, 0%); }
+    75% { transform: translate(0%, 5%); }
+    100% { transform: translate(-5%, -5%); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+header p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+header h1 a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+header h1 a:hover {
+    opacity: 0.7;
+    transform: scale(1.03);
+}
+
+/* STYL_SEKCJI */
+section {
+    margin-bottom: 40px;
+}
+
+section h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 8px;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    background: #111;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.playlist-grid {
+    padding-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.playlist-item h3 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+    color: #e0e0e0;
+}
+
+.contact-links,
+.all-videos {
+    text-align: center;
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.contact-links a,
+.all-videos a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 600;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+    margin-bottom: 10px;
+}
+
+.contact-links img,
+.all-videos img {
+    width: 32px;
+    height: 32px;
+    filter: invert(1); 
+}
+
+.contact-links a:hover,
+.all-videos a:hover {
+    transform: scale(1.1);
+    opacity: 0.7;
+}
+
+/* Kontener ustawiający zdjęcie i tekst obok siebie */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Automatycznie przenosi zdjęcie nad tekst na telefonach */
+}
+
+/* Styl zdjęcia profilowego */
+.about-pfp {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%; /* Okrągłe zdjęcie (zmień na border-radius: 8px, jeśli wolisz kwadrat z zaokrąglonymi rogami) */
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Blok z tekstem obok zdjęcia */
+.about-text {
+    flex: 1;
+    min-width: 250px;
+}
+
+.about-text p {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #cccccc;
+    line-height: 1.5;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- EFEKT 3D DLA ZDJĘCIA --- */
+.about-pfp {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    
+    /* Ustawienie punktu obrotu dokładnie na środek zdjęcia */
+    transform-origin: center center;
+    transition: transform 0.05s ease-out;
+    will-change: transform;
+}
+
+.about-container {
+    perspective: 800px; /* Głębokość perspektywy 3D */
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* CENNIK */
+#prices-btn {
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 5px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 600;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#prices-btn:hover {
+    opacity: 0.7;
+    transform: scale(1.03);
+}
+
+/* --- STYL W OKNIE CENNIKA --- */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.modal.active {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.modal-content {
+    background: rgba(20, 20, 20, 0.95);
+    color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.modal.active .modal-content {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 8px;
+}
+
+.modal-content .modal-header h2 {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.modal-header a {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.modal-mail-icon {
+    width: 24px;
+    height: 24px;
+    filter: invert(1);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal-header a:hover .modal-mail-icon {
+    transform: scale(1.1);
+    opacity: 0.7;
+}
+
+.prices-list {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.prices-list p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #cccccc;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.prices-list strong {
+    color: #ffffff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.prices-note {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #aaaaaa;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.prices-note a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.prices-note a:hover {
+    opacity: 0.7;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #cccccc;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #ffffff;
+}
+
+
+
+/* KOLOR_ZAZNACZANIA_TEKSTU */
+::selection {
+    background: #ffffff; /* TŁO */
+    color: #000000;      /* TEKST */
+}
+
+/* DLA_FIREFOXA */
+::-moz-selection {
+    background: #ffffff;
+    color: #000000;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    background: #111;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Pozwala kursorowi płynnie przechodzić nad ramką, ale nadal obsługuje kliknięcia w odtwarzacz */
+    pointer-events: auto; 
+}
+
+/* --- SEKCJA PIONOWYCH ROLEK (REELS) --- */
+
+.reels-section-title {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.reels-section-title h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 6px;
+}
+
+.reels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 kolumny obok siebie */
+    gap: 20px;
+}
+
+/* Proporcje pionowe 9:16 dla rolek */
+.reel-wrapper {
+    position: relative;
+    padding-bottom: 177.78%; /* Format 9:16 (16 / 9 * 100) */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    background: #111;
+}
+
+.reel-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+}
+
+/* Responsywność dla mniejszych ekranów/telefonów */
+@media (max-width: 900px) {
+    .reels-grid {
+        grid-template-columns: repeat(2, 1fr); /* Na średnich ekranach 2 obok siebie */
+    }
+}
+
+@media (max-width: 600px) {
+    .reels-grid {
+        grid-template-columns: 1fr; /* Na telefonach pojedynczo pod sobą */
+    }
+}
+
+/* TELEFON */
+@media (max-width: 768px) {
+    .playlist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .contact-links,
+    .all-videos {
+        gap: 15px;
+    }
+
+    .prices-list p {
+        font-size: 0.95rem;
+    }
+
+
+}
