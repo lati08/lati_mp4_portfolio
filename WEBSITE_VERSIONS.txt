@@ -23,3 +23,12 @@
 - dodanie sekcji z rolkami
 - dodanie animacji kropki podążającej za kursorem podczas najechania na obiekt
 - dodanie obrotu zdjęcia profilowego
+
+1.5
+- dodanie sekcji "before and after my montage"
+- dodanie możliwości wyboru języka polskiego
+- modyfikacja sekcji "o mnie"
+- lekka zmiana przeźroczystości tła
+
+1.5.1
+- zmiana czcionki na stacksans
