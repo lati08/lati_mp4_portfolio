@@ -32,3 +32,9 @@
 
 1.5.1
 - zmiana czcionki na stacksans
+
+1.5.2
+- zmiana tła
+- zmiana wyglądu nagłówka sekcji
+- dodanie cienia do białek kropki
+- usunięcie czarnego tła kontenera
