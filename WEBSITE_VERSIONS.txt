@@ -38,3 +38,11 @@
 - zmiana wyglądu nagłówka sekcji
 - dodanie cienia do białek kropki
 - usunięcie czarnego tła kontenera
+
+1.6
+- poprawa działania cienia za białą kropką
+- zmiana nazwy "krótkie filmy" na "rolki"
+- zmiana obrysu oraz ułożenia zdjęcia profilowego w sekcji "about me"
+- optymalizacja strony pod działanie na urządzeniach mobilnych
+- dodanie stopki z informacjami o prawach autorskich i ai
+- usunięcie informacji o wersji portfolio z karty strony
