@@ -1,0 +1,608 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Stack Sans', sans-serif;
+    background-color: black; 
+    background-size: cover;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* --- GRAIN (Tylko na desktopie) --- */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+
+    pointer-events: none;
+    z-index: 1000000;
+    opacity: 0.3;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='4.0' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+
+    animation: grain 0.2s steps(2) infinite;
+}
+
+/* Styl niestandardowej białej kropki kursora */
+.KURSOR_NIESTANDARDOWY {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 3000000;
+    transition: width 0.3s ease, height 0.3s ease; 
+}
+
+/* Styl opóźnionego białego cienia kursora */
+.KURSOR_CIEN {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 2999999;
+    opacity: 0.8;
+    filter: blur(8px);
+    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Płynne pomniejszanie kropki i zanikanie cienia w momencie najechania na elementy interaktywne */
+body:has(a:hover, button:hover, iframe:hover, .ELEMENT_PLAYLISTY:hover, .ELEMENT_REEL:hover, .PRZYCISK_ZAMKNIECIA:hover, #PRICES_BTN:hover) .KURSOR_NIESTANDARDOWY {
+    width: 6px;
+    height: 6px;
+}
+
+body:has(a:hover, button:hover, iframe:hover, .ELEMENT_PLAYLISTY:hover, .ELEMENT_REEL:hover, .PRZYCISK_ZAMKNIECIA:hover, #PRICES_BTN:hover) .KURSOR_CIEN {
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    filter: blur(0px);
+}
+
+@keyframes grain {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5%, -5%); }
+    50% { transform: translate(5%, 0%); }
+    75% { transform: translate(0%, 5%); }
+    100% { transform: translate(-5%, -5%); }
+}
+
+.KONTENER {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0);
+}
+
+/* Przełącznik języka w prawym górnym rogu */
+.PRZYCISK_JEZYKA {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+}
+
+.PRZYCISK_JEZYKA:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+header p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+header h1 a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+header h1 a:hover {
+    opacity: 0.7;
+    transform: scale(1.03);
+}
+
+section {
+    position: relative;
+    margin-bottom: 50px;
+    padding-bottom: 40px;
+}
+
+/* --- WYŚRODKOWANIE I LINIA ZANIKAJĄCA DLA WSZYSTKICH H2 --- */
+section h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 12px;
+    border-bottom: none;
+    width: 100%;
+}
+
+section h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0) 100%);
+}
+
+.KONTENER_WIDEO {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    background: #111;
+    width: 100%;
+}
+
+.KONTENER_WIDEO iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto; 
+}
+
+.SIATKA_PLAYLISTY {
+    padding-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.ELEMENT_PLAYLISTY h3 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+    color: #e0e0e0;
+}
+
+.LINKI_KONTAKTOWE,
+.WSZYSTKIE_FILMY {
+    text-align: center;
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.LINKI_KONTAKTOWE a,
+.WSZYSTKIE_FILMY a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 600;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+    margin-bottom: 10px;
+}
+
+.LINKI_KONTAKTOWE img,
+.WSZYSTKIE_FILMY img {
+    width: 32px;
+    height: 32px;
+    filter: invert(1); 
+}
+
+.LINKI_KONTAKTOWE a:hover,
+.WSZYSTKIE_FILMY a:hover {
+    transform: scale(1.1);
+    opacity: 0.7;
+}
+
+/* --- O MNIE (PROFILOWE NA ŚRODKU) --- */
+.KONTENER_O_MNIE {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    perspective: 800px;
+}
+
+.ZDJECIE_O_MNIE {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgb(255, 255, 255);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transform-origin: center center;
+    transition: transform 0.05s ease-out;
+    will-change: transform;
+}
+
+.TEKST_O_MNIE {
+    width: 100%;
+}
+
+.TEKST_O_MNIE p {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #cccccc;
+    line-height: 1.5;
+}
+
+.TEKST_O_MNIE p:last-child {
+    margin-bottom: 0;
+}
+
+.KONTENER_FLEX_WIDEO {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.WHY_YOU_NEED_VIDEO_EDITOR .KONTENER_WIDEO {
+    flex: 1;
+    min-width: 280px;
+}
+
+/* --- STOPKA --- */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: #888888;
+    line-height: 1.4;
+}
+
+/* CENNIK */
+#PRICES_BTN {
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 5px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 600;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#PRICES_BTN:hover {
+    opacity: 0.7;
+    transform: scale(1.03);
+}
+
+/* --- STYL W OKNIE CENNIKA --- */
+
+.MODAL {
+    display: none;
+    position: fixed;
+    z-index: 1000000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.MODAL.active {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.ZAWARTOSC_MODALU {
+    background: rgba(20, 20, 20, 0.95);
+    color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.MODAL.active .ZAWARTOSC_MODALU {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.NAGLOWEK_MODALU {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 8px;
+}
+
+.ZAWARTOSC_MODALU .NAGLOWEK_MODALU h2 {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.NAGLOWEK_MODALU a {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.IKONA_MAIL_MODAL {
+    width: 24px;
+    height: 24px;
+    filter: invert(1);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.NAGLOWEK_MODALU a:hover .IKONA_MAIL_MODAL {
+    transform: scale(1.1);
+    opacity: 0.7;
+}
+
+.LISTA_CEN {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.LISTA_CEN p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #cccccc;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.LISTA_CEN strong {
+    color: #ffffff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.NOTATKA_CEN {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #aaaaaa;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.NOTATKA_CEN a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.NOTATKA_CEN a:hover {
+    opacity: 0.7;
+}
+
+.PRZYCISK_ZAMKNIECIA {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #cccccc;
+    transition: color 0.3s ease;
+}
+
+.PRZYCISK_ZAMKNIECIA:hover {
+    color: #ffffff;
+}
+
+/* KOLOR_ZAZNACZANIA_TEKSTU */
+::selection {
+    background: #ffffff;
+    color: #000000;
+}
+
+::-moz-selection {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* --- SEKCJA PIONOWYCH ROLEK (REELS) --- */
+
+.TYTUL_SEKCJI_REELS {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.SIATKA_REELS {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.KONTENER_REEL {
+    position: relative;
+    padding-bottom: 177.78%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    background: #111;
+}
+
+.KONTENER_REEL iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+    .SIATKA_REELS {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .SIATKA_REELS {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- TELEFON (RESPONSYWNOŚĆ, BRAK GRAIN/KURSORA, ORAZ POZIOME KARUZELE DLA FILMÓW I ROLEK) --- */
+@media (max-width: 768px) {
+    /* 1. Ukrycie efektu ziarna na telefonach */
+    body::after {
+        display: none !important;
+    }
+
+    /* 2. Ukrycie kursorów na ekranach dotykowych */
+    .KURSOR_NIESTANDARDOWY,
+    .KURSOR_CIEN {
+        display: none !important;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    .KONTENER {
+        padding: 20px;
+    }
+
+    /* 3. Zablokowanie efektu 3D zdjęcia profilowego */
+    .KONTENER_O_MNIE {
+        perspective: none;
+    }
+    .ZDJECIE_O_MNIE {
+        transform: none !important;
+    }
+
+    /* 4. Poziome filmy (playlisty) jako karuzela przewijana w jednym rzędzie */
+    .SIATKA_PLAYLISTY {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 15px;
+        padding-bottom: 15px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .SIATKA_PLAYLISTY::-webkit-scrollbar,
+    .SIATKA_REELS::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .SIATKA_PLAYLISTY::-webkit-scrollbar-thumb,
+    .SIATKA_REELS::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 4px;
+    }
+
+    .ELEMENT_PLAYLISTY {
+        min-width: 85%;
+        flex-shrink: 0;
+        scroll-snap-align: center;
+    }
+
+    /* 5. Pionowe rolki w jednym rzędzie jako karuzela */
+    .SIATKA_REELS {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 15px;
+        padding-bottom: 15px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .ELEMENT_REEL {
+        min-width: 70%;
+        flex-shrink: 0;
+        scroll-snap-align: center;
+    }
+
+    .LINKI_KONTAKTOWE,
+    .WSZYSTKIE_FILMY {
+        gap: 15px;
+    }
+
+    .LISTA_CEN p {
+        font-size: 0.95rem;
+    }
+}
