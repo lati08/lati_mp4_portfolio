@@ -47,5 +47,5 @@
 - dodanie stopki z informacjami o prawach autorskich i ai
 - usunięcie informacji o wersji portfolio z karty strony
 
-1.7
+1.6.1
 - dodanie przycisku do przewijania do góry
