@@ -46,3 +46,6 @@
 - optymalizacja strony pod działanie na urządzeniach mobilnych
 - dodanie stopki z informacjami o prawach autorskich i ai
 - usunięcie informacji o wersji portfolio z karty strony
+
+1.7
+- dodanie przycisku do przewijania do góry
